@@ -31,8 +31,8 @@ juce_generate_juce_header(MK86)
 
 target_sources(MK86
     PRIVATE
-        Source/PluginProcessor.cpp
-        Source/PluginEditor.cpp
+        PluginProcessor.cpp
+        PluginEditor.cpp
 )
 
 target_compile_definitions(MK86
