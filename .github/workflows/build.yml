@@ -1,0 +1,26 @@
+name: Build MK86 VST3 (Windows)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure & Build VST3
+        shell: pwsh
+        run: |
+          $src = if (Test-Path "CMakeLists.txt") { "." } else { "MK86_VST3" }
+          cmake -S $src -B build -A x64
+          cmake --build build --config Release --target MK86_VST3 --parallel
+
+      - name: Upload MK86.vst3 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MK86-Vocal-Chain-VST3-Windows
+          path: build/MK86_artefacts/Release/VST3/MK86 Vocal Chain.vst3
